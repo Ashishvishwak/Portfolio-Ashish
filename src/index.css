@@ -1,41 +1,155 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+    --border: 0 0% 85%;
+    --input: 0 0% 85%;
+    --ring: 0 0% 7%;
+    --primary: 66 95% 65%;
+    --primary-foreground: 0 0% 7%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 7%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 66 95% 65%;
+    --accent-foreground: 0 0% 7%;
+    --radius: 9999px;
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#FAFAFA] text-[#111111] min-h-screen;
+  }
+
+  button {
+    font-family: inherit;
+    @apply cursor-pointer;
+  }
+
+  a {
+    @apply no-underline text-inherit;
+  }
+
+  img {
+    @apply block max-w-full;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d4d4d4;
+    border-radius: 3px;
+  }
 }
 
-:root {
-  --bg-main: #e8e9ec;
-  --bg-sidebar: #ffffff;
-  --bg-card: #f0f0f0;
-  --text-primary: #111111;
-  --text-secondary: #777777;
-  --text-muted: #aaaaaa;
-  --green: #22c55e;
-  --border: #e0e0e0;
-  --btn-dark: #1a1a1a;
-  --radius-pill: 999px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
+@keyframes hero-line-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-html {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  -webkit-font-smoothing: antialiased;
+@keyframes hero-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-body {
-  background: var(--bg-main);
-  color: var(--text-primary);
-  min-height: 100vh;
+@keyframes badge-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
 }
 
-button { font-family: inherit; cursor: pointer; border: none; outline: none; }
-a { text-decoration: none; color: inherit; }
-img { display: block; max-width: 100%; }
+@keyframes scroll-drop {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(220%);
+    opacity: 0;
+  }
+}
 
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #d0d0d0; border-radius: 3px; }
+.animate-hero-line {
+  animation: hero-line-reveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-fade {
+  animation: hero-fade-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-badge-float {
+  animation: badge-float 5s ease-in-out infinite;
+}
+
+.animate-scroll-drop {
+  animation: scroll-drop 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-line,
+  .animate-hero-fade,
+  .animate-badge-float,
+  .animate-scroll-drop,
+  .animate-marquee {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
