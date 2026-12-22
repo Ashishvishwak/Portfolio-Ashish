@@ -47,7 +47,6 @@ export default function ScrollFooterSection() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  // Curved top mask rises and gently flattens as you scroll into the section
   const curveControlY = 12 + archProgress * 44
 
   return (
@@ -74,7 +73,7 @@ export default function ScrollFooterSection() {
       {/* ── MAIN WHITE CONTENT AREA ── */}
       <div className="w-full bg-white pt-14 pb-20 sm:pt-20 sm:pb-28 px-6 sm:px-10">
         <div className="max-w-[980px] mx-auto text-center flex flex-col items-center">
-          {/* Availability Indicator (Delay 0ms) */}
+          {/* Availability Indicator */}
           <div
             className={cn(
               'inline-flex items-center gap-2.5 text-[11px] sm:text-[12px] font-medium uppercase tracking-[0.18em] text-[#555555] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
@@ -86,7 +85,7 @@ export default function ScrollFooterSection() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full size-2 bg-emerald-500" />
             </span>
-            <span>Available for new projects</span>
+            <span>Available for new projects · Ahmednagar, MH</span>
           </div>
 
           {/* Masked Staggered Headline with Live Scroll Pixel Counter */}
@@ -112,7 +111,6 @@ export default function ScrollFooterSection() {
                 style={{ transitionDelay: '240ms' }}
               >
                 <span className="relative inline-block px-2 sm:px-3 mx-1">
-                  {/* Animated lime-yellow highlight bar sweeping left-to-right */}
                   <span
                     aria-hidden="true"
                     className={cn(
@@ -130,18 +128,19 @@ export default function ScrollFooterSection() {
             </span>
           </h2>
 
-          {/* Subtitle (Delay 360ms) */}
+          {/* Subtitle */}
           <p
             className={cn(
-              'mt-6 sm:mt-8 text-[14.5px] sm:text-[15.5px] text-[#737373] max-w-[460px] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
+              'mt-6 sm:mt-8 text-[14.5px] sm:text-[15.5px] text-[#737373] max-w-[490px] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
               inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
             )}
             style={{ transitionDelay: '360ms' }}
           >
-            Now let&apos;s build something together. Tell me about your product, timeline, and goals.
+            Let&apos;s build something. Have a project or a role in mind? Send a message and I&apos;ll
+            reply within 24 hours.
           </p>
 
-          {/* CTA Buttons (Delay 480ms) */}
+          {/* CTA Buttons */}
           <div
             className={cn(
               'mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
@@ -150,45 +149,44 @@ export default function ScrollFooterSection() {
             style={{ transitionDelay: '480ms' }}
           >
             <a
-              href="https://cal.com"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="mailto:vishwakarmaashish1320@gmail.com?subject=Project%20Inquiry"
               className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#EAFA50] hover:bg-[#E0F438] text-[#111111] px-7 py-3.5 text-[14px] font-medium tracking-[-0.01em] shadow-[0_6px_20px_rgba(234,250,80,0.3)] hover:shadow-[0_10px_26px_rgba(234,250,80,0.45)] hover:scale-[1.02] active:scale-[0.99] transition-all duration-200"
             >
-              <span>Start a project</span>
+              <span>Send message</span>
               <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
             </a>
 
             <a
-              href="mailto:hello@samwrks.in"
+              href="mailto:vishwakarmaashish1320@gmail.com"
               className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-white text-[#111111] border border-[#D4D4D4] hover:border-[#111111] px-7 py-3.5 text-[14px] font-medium tracking-[-0.01em] hover:scale-[1.02] active:scale-[0.99] transition-all duration-200"
             >
               <Mail className="size-4 text-[#737373] group-hover:text-[#111111] transition-colors" />
-              <span>hello@samwrks.in</span>
+              <span>vishwakarmaashish1320@gmail.com</span>
             </a>
           </div>
         </div>
 
         {/* ── MINIMAL FOOTER BAR ── */}
         <footer className="max-w-[1320px] mx-auto mt-20 sm:mt-28 pt-8 border-t border-[#EFEFEF] flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#737373]">
-          <div>© 2026 Sameer Singh. All rights reserved.</div>
+          <div>© 2026 Ashish Vishwakarma</div>
 
-          <div className="flex items-center gap-6">
-            <a
-              href="https://x.com/samtwtss"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#111111] transition-colors"
-            >
-              X (Twitter)
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <a href="#work" className="hover:text-[#111111] transition-colors">
+              Work
+            </a>
+            <a href="#about" className="hover:text-[#111111] transition-colors">
+              About
+            </a>
+            <a href="#story" className="hover:text-[#111111] transition-colors">
+              Story
             </a>
             <a
-              href="https://instagram.com/design.sameer"
+              href="https://github.com/Ashishvishwak"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#111111] transition-colors"
             >
-              Instagram
+              GitHub
             </a>
             <button
               type="button"

@@ -1,52 +1,74 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, X } from 'lucide-react'
 import { cn } from '../lib/utils'
 
-// Replace these demo images and copy with your own projects anytime
-const DEMO_PROJECTS = [
+// Live screenshots captured from Ashish Vishwakarma's portfolio URLs in content.md
+const PROJECTS = [
   {
-    id: 'vector',
-    title: 'Vector Workflow Engine',
-    category: 'SaaS Product & Web',
-    year: '2026',
-    span: 'lg:col-span-7',
-    aspect: 'aspect-[16/10]',
-    image: '/vector_hero.jpg',
-    summary:
-      'End-to-end product redesign and marketing site for an enterprise workflow automation platform.',
-  },
-  {
-    id: 'vestige',
-    title: 'VESTIGE® Studio',
-    category: 'Brand Identity & Editorial',
+    id: 'obys-agency',
+    title: 'Obys Agency Clone',
+    category: 'Creative Frontend',
     year: '2025',
-    span: 'lg:col-span-5',
-    aspect: 'aspect-[4/3] lg:aspect-[11/10]',
-    image: '/vestige.jpg',
+    stack: 'HTML · Tailwind CSS · JavaScript · GSAP · Locomotive Scroll',
+    url: 'https://obys-agency1.netlify.app',
+    image: '/projects/obys-agency.png',
     summary:
-      'Minimalist digital flagship and art direction system crafted for a modern creative agency.',
+      'Pixel-perfect recreation of the Obys Agency site featuring smooth scroll, parallax, and choreographed GSAP motion.',
   },
   {
-    id: 'horizon',
-    title: 'Horizon Outdoor',
-    category: 'Mobile App & Design System',
+    id: 'gearo-ecommerce',
+    title: 'Gearo E-commerce',
+    category: 'E-commerce Frontend',
     year: '2025',
-    span: 'lg:col-span-5',
-    aspect: 'aspect-[4/3] lg:aspect-[11/10]',
-    image: '/desert_bg.jpg',
+    stack: 'HTML · CSS · JavaScript · Swiper.js',
+    url: 'https://gearo-e-commerce.netlify.app',
+    image: '/projects/gearo-ecommerce.png',
     summary:
-      'Activity tracking experience balancing high-contrast telemetry with calm, tactile visuals.',
+      'E-commerce storefront with product browsing, live search, interactive Swiper.js carousels, and a clean checkout flow.',
   },
   {
-    id: 'studio-portrait',
-    title: 'Sameer — Personal Archive',
-    category: 'Art Direction & 3D',
-    year: '2026',
-    span: 'lg:col-span-7',
-    aspect: 'aspect-[16/10]',
-    image: '/avatar.jpg',
+    id: 'exoape-clone',
+    title: 'Exoape Clone',
+    category: 'Motion & Scroll UI',
+    year: '2025',
+    stack: 'GSAP · ScrollTrigger · Motion Design',
+    url: 'https://exoape-clone-404.netlify.app',
+    image: '/projects/exoape-clone.png',
     summary:
-      'Experimental 3D interactions, micro-animations, and typographic explorations for the web.',
+      'Animation-heavy recreation focused on scroll-based interactions, image transitions, and fluid motion design.',
+  },
+  {
+    id: 'kdk-chaai',
+    title: 'KDK Chaai',
+    category: 'Freelance Brand & Web',
+    year: '2025',
+    stack: 'Frontend Design · Responsive UI · Netlify',
+    url: 'https://kdkchaai.netlify.app',
+    image: '/projects/kdk-chaai.png',
+    summary:
+      'Custom brand and website build for a tea & hospitality client, designed and deployed end-to-end.',
+  },
+  {
+    id: 'langoor-designs',
+    title: 'Langoor Designs',
+    category: 'Freelance Client Site',
+    year: '2025',
+    stack: 'WordPress · Custom Layout · Responsive Fixes',
+    url: 'https://langoordesigns.com',
+    image: '/projects/langoor-designs.png',
+    summary:
+      'Live client website built for a design and interiors studio, balancing visual showcase with fast loading.',
+  },
+  {
+    id: 'managemygyms',
+    title: 'ManageMyGyms',
+    category: 'SaaS & Business Web',
+    year: '2025',
+    stack: 'Full-Stack Web · Custom UI · Deployment',
+    url: 'https://managemygyms.com',
+    image: '/projects/managemygyms.png',
+    summary:
+      'Business web presence and product showcase for a gym management platform serving fitness studios.',
   },
 ]
 
@@ -72,54 +94,51 @@ function ProjectCard({ project, index, onSelect }) {
     return () => observer.disconnect()
   }, [])
 
+  const isRightColumn = index % 2 === 1
+
   return (
     <article
       ref={cardRef}
       style={{ transitionDelay: `${(index % 2) * 120}ms` }}
       className={cn(
-        project.span,
         'group flex flex-col transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
+        isRightColumn && 'md:mt-24 lg:mt-28',
         inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-16'
       )}
     >
-      {/* Clean image card — text is hidden until hover */}
       <button
         type="button"
         onClick={() => onSelect(project)}
-        className={cn(
-          'relative w-full overflow-hidden rounded-[24px] bg-[#EFEFEF] border border-[#E8E8E8] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]',
-          project.aspect
-        )}
+        className="relative w-full aspect-[4/4.35] overflow-hidden bg-[#EFEFEF] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
       >
         <img
           src={project.image}
-          alt={project.title}
+          alt={`${project.title} live website screenshot`}
           loading="lazy"
           className={cn(
-            'w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
-            inView ? 'scale-100' : 'scale-110',
+            'w-full h-full object-cover object-top transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
+            inView ? 'scale-100' : 'scale-108',
             'group-hover:scale-[1.05]'
           )}
         />
 
-        {/* Smooth bottom gradient overlay that appears on hover */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
+        {/* Bottom gradient for readable white overlay text */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity duration-500" />
 
-        {/* Hover-revealed text & action pill rising up */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6 sm:p-7 flex items-end justify-between gap-4 translate-y-5 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
-          <div className="text-white">
-            <div className="flex items-center gap-2 text-[11.5px] uppercase tracking-[0.08em] text-white/75 mb-1.5">
-              <span>{project.category}</span>
-              <span>•</span>
-              <span>{project.year}</span>
+        {/* Bottom-left text block: Category + Title shift upward on hover to reveal VIEW PROJECT */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6 sm:p-8 flex flex-col items-start">
+          <div className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-14">
+            <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/80 mb-1.5">
+              {project.category}
             </div>
-            <h3 className="text-[20px] sm:text-[24px] font-medium tracking-[-0.02em] leading-tight">
+            <h3 className="text-[24px] sm:text-[30px] font-medium tracking-[-0.025em] leading-tight text-white">
               {project.title}
             </h3>
           </div>
 
-          <div className="shrink-0 size-11 rounded-full bg-[#EAFA50] text-[#111111] flex items-center justify-center shadow-[0_10px_25px_rgba(234,250,80,0.4)] transition-transform duration-300 group-hover:scale-105">
-            <ArrowUpRight className="size-5" />
+          <div className="absolute left-6 sm:left-8 bottom-6 sm:bottom-8 inline-flex items-center gap-2.5 rounded-full bg-[#EAFA50] text-[#111111] px-5 py-2.5 text-[11.5px] font-medium uppercase tracking-[0.08em] shadow-[0_10px_24px_rgba(234,250,80,0.35)] translate-y-5 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
+            <span>View Project</span>
+            <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
           </div>
         </div>
       </button>
@@ -129,19 +148,17 @@ function ProjectCard({ project, index, onSelect }) {
 
 export default function WorkSection() {
   const sectionRef = useRef(null)
-  const [scrollLift, setScrollLift] = useState(48)
+  const [scrollLift, setScrollLift] = useState(40)
   const [activeProject, setActiveProject] = useState(null)
 
-  // Continuous scroll-up reveal as the user scrolls from the Hero into Section 2
   useEffect(() => {
     const onScroll = () => {
       const el = sectionRef.current
       if (!el) return
       const rect = el.getBoundingClientRect()
       const vh = window.innerHeight || 800
-      // Progress 0 -> 1 as top of Section 2 travels from bottom of viewport to upper third
       const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 0.75)))
-      setScrollLift((1 - progress) * 56)
+      setScrollLift((1 - progress) * 48)
     }
 
     onScroll()
@@ -168,9 +185,9 @@ export default function WorkSection() {
         className="max-w-[1320px] mx-auto transition-transform duration-150 ease-out"
         style={{ transform: `translate3d(0, ${scrollLift}px, 0)` }}
       >
-        {/* ── ASYMMETRIC EDITORIAL IMAGE GRID ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
-          {DEMO_PROJECTS.map((project, index) => (
+        {/* ── 2-COLUMN STAGGERED EDITORIAL GRID ── */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-start">
+          {PROJECTS.map((project, index) => (
             <ProjectCard
               key={project.id}
               project={project}
@@ -181,7 +198,7 @@ export default function WorkSection() {
         </div>
       </div>
 
-      {/* ── MINIMAL PROJECT PREVIEW MODAL ── */}
+      {/* ── PROJECT PREVIEW MODAL ── */}
       {activeProject && (
         <div
           role="dialog"
@@ -192,7 +209,7 @@ export default function WorkSection() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-[820px] rounded-[28px] bg-[#FAFAFA] border border-[#E5E5E5] overflow-hidden shadow-2xl"
+            className="relative w-full max-w-[840px] rounded-[24px] bg-[#FAFAFA] border border-[#E5E5E5] overflow-hidden shadow-2xl"
           >
             <button
               type="button"
@@ -203,28 +220,38 @@ export default function WorkSection() {
               <X className="size-4" />
             </button>
 
-            <div className="aspect-[16/9] w-full bg-[#EFEFEF] overflow-hidden">
+            <div className="aspect-[16/10] w-full bg-[#EFEFEF] overflow-hidden">
               <img
                 src={activeProject.image}
                 alt={activeProject.title}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-top"
               />
             </div>
 
-            <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
               <div>
-                <div className="flex items-center gap-2 text-[12px] text-[#737373] mb-1">
-                  <span>{activeProject.category}</span>
+                <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#737373] mb-1.5">
+                  <span className="font-medium text-[#111111]">{activeProject.category}</span>
                   <span>•</span>
-                  <span>{activeProject.year}</span>
+                  <span>{activeProject.stack}</span>
                 </div>
                 <h3 className="text-2xl font-medium tracking-tight text-[#111111]">
                   {activeProject.title}
                 </h3>
-                <p className="text-[14px] text-[#737373] mt-1.5 max-w-[560px]">
+                <p className="text-[14px] text-[#737373] mt-1.5 max-w-[540px]">
                   {activeProject.summary}
                 </p>
               </div>
+
+              <a
+                href={activeProject.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 inline-flex items-center gap-2 rounded-full bg-[#EAFA50] hover:bg-[#E0F438] text-[#111111] px-5 py-2.5 text-[13px] font-medium transition-colors"
+              >
+                <span>Visit Live Site</span>
+                <ArrowUpRight className="size-4" />
+              </a>
             </div>
           </div>
         </div>

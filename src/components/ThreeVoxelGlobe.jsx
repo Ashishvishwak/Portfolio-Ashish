@@ -211,10 +211,11 @@ export default function ThreeVoxelGlobe({ mouseOffset, scrollProgress = 0 }) {
       const mouseSpin = mouseRef.current.x * 0.14
       tiltX += (targetTiltX - tiltX) * 0.05
 
-      // Sink and shrink smoothly as the user scrolls down
+      // Rise slightly on initial scroll (0..0.42), then settle/sink as it fades out
       const sp = scrollRef.current
-      globeGroup.position.y = -4.4 - sp * 1.4
-      const s = Math.max(0.82, 1 - sp * 0.15)
+      const riseOffset = sp <= 0.42 ? sp * 1.15 : 0.42 * 1.15 - (sp - 0.42) * 1.8
+      globeGroup.position.y = -4.4 + riseOffset
+      const s = Math.max(0.86, 1 + (sp <= 0.42 ? sp * 0.08 : 0.033 - (sp - 0.42) * 0.22))
       globeGroup.scale.set(s, s, s)
 
       globeGroup.rotation.y = baseRotY + spinOffset + mouseSpin

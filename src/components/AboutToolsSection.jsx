@@ -1,72 +1,72 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   Blocks,
-  Box,
-  CreditCard,
+  Code2,
   GitBranch,
+  Globe,
   Layers,
+  MousePointerClick,
   ShoppingBag,
   Sparkles,
-  Terminal,
   Wind,
 } from 'lucide-react'
 import { cn } from '../lib/utils'
 
 const TOOLS = [
   {
-    name: 'Next.js',
-    sub: 'In the toolkit',
-    bg: '#10B981',
+    name: 'WordPress',
+    sub: 'Webzsol & Freelance live sites',
+    bg: '#21759B',
+    icon: Globe,
+  },
+  {
+    name: 'Custom PHP',
+    sub: 'Backend fixes & custom logic',
+    bg: '#544DF2',
+    icon: Code2,
+  },
+  {
+    name: 'React & JavaScript',
+    sub: 'Interactive web applications',
+    bg: '#08B4D4',
     icon: Layers,
   },
   {
-    name: 'TailwindCSS',
-    sub: '8 projects — SaaS & Web +6',
-    bg: '#08B4D4',
+    name: 'Tailwind CSS',
+    sub: 'Responsive UI systems',
+    bg: '#10B981',
     icon: Wind,
   },
   {
-    name: 'Node JS',
-    sub: 'In the toolkit',
-    bg: '#58A55C',
-    icon: Terminal,
-  },
-  {
     name: 'GSAP Animation',
-    sub: '4 projects — Motion UI +2',
+    sub: 'Obys & Exoape motion builds',
     bg: '#12D850',
     icon: Sparkles,
   },
   {
-    name: 'Headless CMS (Strapi)',
-    sub: 'In the toolkit',
-    bg: '#544DF2',
-    icon: Blocks,
-  },
-  {
-    name: 'Payment Gateway Integration',
-    sub: 'In the toolkit',
+    name: 'Locomotive Scroll',
+    sub: 'Smooth scroll & parallax',
     bg: '#7C66FF',
-    icon: CreditCard,
+    icon: MousePointerClick,
   },
   {
-    name: 'Custom Shopify Sections',
-    sub: '3 projects — Storefronts +1',
+    name: 'Swiper.js',
+    sub: 'Gearo E-commerce carousels',
     bg: '#8FB935',
     icon: ShoppingBag,
   },
   {
-    name: 'Git',
-    sub: 'In the toolkit',
+    name: 'Git & GitHub',
+    sub: 'Version control & deployment',
     bg: '#F1392B',
     icon: GitBranch,
   },
   {
-    name: 'Three.js / WebGL',
-    sub: 'Interactive 3D Experiences',
+    name: 'Webflow & Wix Studio',
+    sub: 'Agency & client builds',
     bg: '#141414',
     accent: '#EAFA50',
-    icon: Box,
+    icon: Blocks,
   },
 ]
 
@@ -120,10 +120,10 @@ export default function AboutToolsSection() {
   }, [])
 
   const headlineLines = [
-    { text: 'I build interactive websites, Shopify' },
-    { text: 'stores and SaaS dashboards —' },
-    { text: 'user-friendly, high-quality, and' },
-    { text: 'more than my clients ', muted: 'expect.' },
+    { text: 'I build WordPress sites, custom' },
+    { text: 'PHP logic and GSAP frontends —' },
+    { text: 'fast, responsive, and built' },
+    { text: 'to exceed what clients ', muted: 'expect.' },
   ]
 
   return (
@@ -171,7 +171,6 @@ export default function AboutToolsSection() {
         )}
         style={{ transitionDelay: '450ms' }}
       >
-        {/* Left & Right edge fade masks */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10 bg-gradient-to-r from-[#FAFAFA] to-transparent"

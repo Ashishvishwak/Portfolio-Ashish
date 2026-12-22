@@ -74,7 +74,10 @@ export default function HeroSection() {
   useEffect(() => {
     const onScroll = () => {
       const vh = window.innerHeight || 800
-      const progress = Math.min(1, Math.max(0, window.scrollY / (vh * 0.45)))
+      const y = window.scrollY
+      // Phase 1 (0 -> 0.28vh): Earth stays opacity 1 and rises into the lower half
+      // Phase 2 (0.28vh -> 0.62vh): Earth fades smoothly from opacity 1 -> 0
+      const progress = Math.min(1, Math.max(0, y / (vh * 0.62)))
       setScrollProgress(progress)
     }
     onScroll()
@@ -88,8 +91,11 @@ export default function HeroSection() {
     setMouseOffset({ x, y })
   }
 
-  // Opacity is 1 at rest (scrollY = 0) and smoothly goes to 0 as you scroll down
-  const earthOpacity = Math.max(0, 1 - scrollProgress)
+  // Opacity stays 1 during initial scroll rise, then fades smoothly to 0
+  const earthOpacity =
+    scrollProgress <= 0.42
+      ? 1
+      : Math.max(0, 1 - (scrollProgress - 0.42) / 0.58)
 
   return (
     <section
@@ -165,7 +171,8 @@ export default function HeroSection() {
             { label: 'Home', href: '#' },
             { label: 'About', href: '#about' },
             { label: 'Work', href: '#work' },
-            { label: 'Contact', href: 'mailto:hello@samwrks.in' },
+            { label: 'Experience', href: '#story' },
+            { label: 'Contact', href: '#contact' },
           ].map((item) => (
             <a
               key={item.label}
@@ -188,7 +195,7 @@ export default function HeroSection() {
         }}
       >
         {/* Floating Lime-Yellow Badge */}
-        <div
+        {/* <div
           className="animate-badge-float hidden sm:flex flex-col items-center justify-center size-[104px] lg:size-[112px] rounded-full bg-[#EAFA50] text-[#111111] shadow-[0_14px_34px_rgba(234,250,80,0.42)] absolute top-[6%] right-[4%] lg:right-[6%] transition-transform duration-300 hover:scale-105"
           style={{
             transform: `translate3d(${mouseOffset.x * -8}px, ${mouseOffset.y * -8}px, 0)`,
@@ -196,28 +203,28 @@ export default function HeroSection() {
         >
           <span className="text-[14px] font-bold tracking-tight leading-none">CSSLight</span>
           <span className="text-[11px] font-medium mt-1 opacity-80">2024</span>
-        </div>
+        </div> */}
 
         {/* Masked Staggered Headline */}
         <h1 className="text-[clamp(2.25rem,5.4vw,4.65rem)] font-medium tracking-[-0.035em] leading-[1.12] text-[#111111] max-w-[960px]">
           <span className="block overflow-hidden pb-1">
             <span className="block animate-hero-line" style={{ animationDelay: '0.05s' }}>
-              Hi, I’m Sameer, an award-winning
+              Hi, I’m Ashish, a full-stack
             </span>
           </span>
           <span className="block overflow-hidden pb-2">
             <span className="block animate-hero-line" style={{ animationDelay: '0.18s' }}>
-              designer for SaaS startups
+              web developer in India
             </span>
           </span>
         </h1>
 
         {/* Subtitle */}
         <p
-          className="animate-hero-fade mt-6 sm:mt-8 text-[14px] sm:text-[15px] text-[#737373] font-normal max-w-[480px]"
+          className="animate-hero-fade mt-6 sm:mt-8 text-[14px] sm:text-[15px] text-[#737373] font-normal max-w-[540px]"
           style={{ animationDelay: '0.32s' }}
         >
-          Let’s dive right in. Here’s a look at some of my recent work.
+          I build and fix WordPress and custom PHP websites, and turn designs into fast, animated frontends.
         </p>
 
         {/* Pill CTA Buttons */}
@@ -226,18 +233,18 @@ export default function HeroSection() {
           style={{ animationDelay: '0.44s' }}
         >
           <a
-            href="#about"
+            href="#work"
             className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#EAFA50] hover:bg-[#E0F438] text-[#111111] px-7 py-3.5 text-[14px] font-medium tracking-[-0.01em] shadow-[0_6px_20px_rgba(234,250,80,0.3)] hover:shadow-[0_10px_26px_rgba(234,250,80,0.45)] hover:scale-[1.02] active:scale-[0.99] transition-all duration-200"
           >
-            <span>Find out more about me</span>
+            <span>View my work</span>
             <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
           </a>
 
           <a
-            href="#work"
+            href="#contact"
             className="group inline-flex items-center justify-center gap-3 rounded-full bg-white/80 hover:bg-white text-[#111111] border border-[#D4D4D4] hover:border-[#111111] px-7 py-3.5 text-[14px] font-medium tracking-[-0.01em] hover:scale-[1.02] active:scale-[0.99] transition-all duration-200"
           >
-            <span>Keep scrolling to see my portfolio</span>
+            <span>Get in touch</span>
             <ArrowDown className="size-4 transition-transform duration-200 group-hover:translate-y-0.5" />
           </a>
         </div>
