@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowRight } from 'lucide-react'
 import { cn } from '../lib/utils'
+import HeroAbstractBg from './HeroAbstractBg'
 import ThreeVoxelGlobe from './ThreeVoxelGlobe'
 
 // ─── CUSTOM LIME-YELLOW CURSOR ────────────────────────────────────────────────
@@ -57,7 +58,7 @@ function CustomCursor() {
       ref={dotRef}
       aria-hidden="true"
       className={cn(
-        'pointer-events-none fixed top-0 left-0 z-50 rounded-full bg-[#EAFA50] border border-[#111111]/25 shadow-[0_0_12px_rgba(234,250,80,0.65)] transition-[width,height,opacity] duration-200',
+        'pointer-events-none fixed top-0 left-0 z-50 rounded-full bg-[#EAFA50] border border-[#111111]/25 transition-[width,height,opacity] duration-200',
         visible ? 'opacity-100' : 'opacity-0',
         hoveringInteractive ? 'size-6 bg-[#EAFA50]/85' : 'size-3.5'
       )}
@@ -66,7 +67,7 @@ function CustomCursor() {
 } 
 
 // ─── HERO SECTION (SECTION 1) ─────────────────────────────────────────────────
-export default function HeroSection() {
+export default function HeroSection({ onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 })
   const [scrollProgress, setScrollProgress] = useState(0)
@@ -104,37 +105,59 @@ export default function HeroSection() {
     >
       <CustomCursor />
 
+      <HeroAbstractBg scrollProgress={scrollProgress} />
+
       {/* ── TOP HEADER ── */}
-      <header className="relative z-30 w-full max-w-[1440px] mx-auto px-6 sm:px-10 pt-7 pb-4 flex items-center justify-between">
-        {/* Monogram Logo */}
+      <header className="relative z-30 w-full max-w-[1440px] mx-auto px-6 sm:px-10 pt-6 pb-4 flex items-center justify-between gap-6">
+        {/* Brand Logo */}
         <a
           href="#"
-          aria-label="Home"
-          className="group inline-flex items-center focus:outline-none"
+          aria-label="Ashish Vishwakarma Home"
+          className="group inline-flex items-center focus:outline-none shrink-0"
         >
-          <svg
-            width="42"
-            height="28"
-            viewBox="0 0 64 40"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="text-[#111111] transition-transform duration-300 group-hover:scale-105"
-          >
-            <path
-              d="M22 10C14.268 10 8 15.373 8 22C8 28.627 14.268 34 22 34C27.5 34 32 30.8 34 26.2L30.5 22C29.4 25.6 26.1 28 22 28C17.582 28 14 25.314 14 22C14 18.686 17.582 16 22 16H36C41.523 16 46 19.582 46 24C46 28.418 41.523 32 36 32H31"
-              stroke="currentColor"
-              strokeWidth="6.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M36 10H52C55.314 10 58 12.686 58 16"
-              stroke="currentColor"
-              strokeWidth="6.5"
-              strokeLinecap="round"
-            />
-          </svg>
+          <img
+            src="/logo.png"
+            alt="Ashish Vishwakarma Logo"
+            className="h-9 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          />
         </a>
+
+        {/* Desktop Section-Wise & Case Study Menu */}
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden lg:flex items-center gap-6 text-[13px] font-medium text-[#555555]"
+        >
+          <a href="#about" className="hover:text-[#111111] transition-colors">
+            About &amp; Tools
+          </a>
+          <a href="#work" className="hover:text-[#111111] transition-colors">
+            Selected Work
+          </a>
+          <a href="#story" className="hover:text-[#111111] transition-colors">
+            Experience
+          </a>
+          {onNavigate && (
+            <>
+              <button
+                type="button"
+                onClick={() => onNavigate('case-study-1')}
+                className="px-3 py-1 rounded-full border border-[#E5E5E5] bg-white hover:border-[#111111] hover:text-[#111111] transition-colors"
+              >
+                Case Study 01
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('case-study-2')}
+                className="px-3 py-1 rounded-full border border-[#E5E5E5] bg-white hover:border-[#111111] hover:text-[#111111] transition-colors"
+              >
+                Case Study 02
+              </button>
+            </>
+          )}
+          <a href="#contact" className="hover:text-[#111111] transition-colors">
+            Contact
+          </a>
+        </nav>
 
         {/* Minimal 2-Line Hamburger Button */}
         <button
@@ -159,30 +182,60 @@ export default function HeroSection() {
         </button>
       </header>
 
-      {/* ── NAVIGATION OVERLAY MENU ── */}
+      {/* ── NAVIGATION OVERLAY MENU (SECTIONS + CASE STUDIES) ── */}
       <div
         className={cn(
-          'fixed inset-0 z-20 bg-[#FAFAFA]/95 backdrop-blur-md flex flex-col items-center justify-center gap-6 transition-all duration-300',
+          'fixed inset-0 z-20 bg-[#FAFAFA]/98 backdrop-blur-md flex items-center justify-center px-6 transition-all duration-300',
           menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         )}
       >
-        <nav className="flex flex-col items-center gap-5 text-center">
-          {[
-            { label: 'Home', href: '#' },
-            { label: 'About', href: '#about' },
-            { label: 'Work', href: '#work' },
-            { label: 'Experience', href: '#story' },
-            { label: 'Contact', href: '#contact' },
-          ].map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              onClick={() => setMenuOpen(false)}
-              className="text-3xl sm:text-4xl font-medium tracking-tight text-[#111111] hover:text-[#737373] transition-colors"
-            >
-              {item.label}
-            </a>
-          ))}
+        <nav className="max-w-[720px] w-full grid grid-cols-1 sm:grid-cols-2 gap-10 sm:gap-12 text-left">
+          <div className="flex flex-col gap-3.5">
+            <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#737373] mb-1">
+              Sections
+            </div>
+            {[
+              { label: '01 · Hero', href: '#' },
+              { label: '02 · About & Tools', href: '#about' },
+              { label: '03 · Selected Work', href: '#work' },
+              { label: '04 · Experience & Story', href: '#story' },
+              { label: '05 · Contact Form', href: '#contact' },
+            ].map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                className="text-2xl sm:text-3xl font-medium tracking-tight text-[#111111] hover:text-[#737373] transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+
+          <div className="flex flex-col gap-3.5">
+            <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#737373] mb-1">
+              Case Studies
+            </div>
+            {[
+              { label: 'Case Study 01', sub: 'Obys Studio Redesign', route: 'case-study-1' },
+              { label: 'Case Study 02', sub: 'Gearo Storefront UX', route: 'case-study-2' },
+            ].map((item) => (
+              <button
+                key={item.route}
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false)
+                  if (onNavigate) onNavigate(item.route)
+                }}
+                className="group text-left p-4 rounded-[16px] bg-white border border-[#E5E5E5] hover:border-[#111111] transition-colors"
+              >
+                <div className="text-xl font-medium tracking-tight text-[#111111] group-hover:underline">
+                  {item.label}
+                </div>
+                <div className="text-[13px] text-[#737373] mt-0.5">{item.sub}</div>
+              </button>
+            ))}
+          </div>
         </nav>
       </div>
 
@@ -234,7 +287,7 @@ export default function HeroSection() {
         >
           <a
             href="#work"
-            className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#EAFA50] hover:bg-[#E0F438] text-[#111111] px-7 py-3.5 text-[14px] font-medium tracking-[-0.01em] shadow-[0_6px_20px_rgba(234,250,80,0.3)] hover:shadow-[0_10px_26px_rgba(234,250,80,0.45)] hover:scale-[1.02] active:scale-[0.99] transition-all duration-200"
+            className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#EAFA50] hover:bg-[#E0F438] text-[#111111] px-7 py-3.5 text-[14px] font-medium tracking-[-0.01em] hover:scale-[1.02] active:scale-[0.99] transition-all duration-200"
           >
             <span>View my work</span>
             <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />

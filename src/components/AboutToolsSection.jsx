@@ -75,7 +75,7 @@ function ToolCard({ tool }) {
   return (
     <div className="shrink-0 flex flex-col items-center w-[170px] sm:w-[186px] group">
       <div
-        className="w-full aspect-square rounded-[2px] flex flex-col items-center justify-center p-5 text-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5 group-hover:shadow-lg"
+        className="w-full aspect-square rounded-[2px] flex flex-col items-center justify-center p-5 text-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5"
         style={{ backgroundColor: tool.bg }}
       >
         <Icon

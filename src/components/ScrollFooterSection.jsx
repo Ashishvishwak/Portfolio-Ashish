@@ -1,12 +1,25 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, ArrowUp, Mail } from 'lucide-react'
+import { ArrowRight, ArrowUp, Check, Mail, MapPin } from 'lucide-react'
 import { cn } from '../lib/utils'
+
+const PROJECT_TYPES = [
+  'WordPress / PHP',
+  'Frontend & GSAP',
+  'E-commerce',
+  'Full Website',
+]
 
 export default function ScrollFooterSection() {
   const sectionRef = useRef(null)
   const [inView, setInView] = useState(false)
   const [scrolledPixels, setScrolledPixels] = useState(0)
   const [archProgress, setArchProgress] = useState(0)
+
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [projectType, setProjectType] = useState(PROJECT_TYPES[0])
+  const [message, setMessage] = useState('')
+  const [submitted, setSubmitted] = useState(false)
 
   useEffect(() => {
     const el = sectionRef.current
@@ -18,7 +31,7 @@ export default function ScrollFooterSection() {
           setInView(true)
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.12 }
     )
 
     observer.observe(el)
@@ -43,8 +56,14 @@ export default function ScrollFooterSection() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    if (!name.trim() || !email.trim() || !message.trim()) return
+
+    setSubmitted(true)
+    const subject = encodeURIComponent(`[${projectType}] Project inquiry from ${name}`)
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nProject type: ${projectType}\n\n${message}`)
+    window.location.href = `mailto:vishwakarmaashish1320@gmail.com?subject=${subject}&body=${body}`
   }
 
   const curveControlY = 12 + archProgress * 44
@@ -128,10 +147,9 @@ export default function ScrollFooterSection() {
             </span>
           </h2>
 
-          {/* Subtitle */}
           <p
             className={cn(
-              'mt-6 sm:mt-8 text-[14.5px] sm:text-[15.5px] text-[#737373] max-w-[490px] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
+              'mt-6 text-[14.5px] sm:text-[15.5px] text-[#737373] max-w-[490px] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
               inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
             )}
             style={{ transitionDelay: '360ms' }}
@@ -139,36 +157,140 @@ export default function ScrollFooterSection() {
             Let&apos;s build something. Have a project or a role in mind? Send a message and I&apos;ll
             reply within 24 hours.
           </p>
+        </div>
 
-          {/* CTA Buttons */}
-          <div
-            className={cn(
-              'mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
-              inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-            )}
-            style={{ transitionDelay: '480ms' }}
-          >
-            <a
-              href="mailto:vishwakarmaashish1320@gmail.com?subject=Project%20Inquiry"
-              className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#EAFA50] hover:bg-[#E0F438] text-[#111111] px-7 py-3.5 text-[14px] font-medium tracking-[-0.01em] shadow-[0_6px_20px_rgba(234,250,80,0.3)] hover:shadow-[0_10px_26px_rgba(234,250,80,0.45)] hover:scale-[1.02] active:scale-[0.99] transition-all duration-200"
-            >
-              <span>Send message</span>
-              <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </a>
+        {/* ── CONTACT FORM (FLAT 1PX-BORDERED, ZERO SHADOW) ── */}
+        <div
+          className={cn(
+            'max-w-[780px] mx-auto mt-12 p-6 sm:p-10 rounded-[24px] bg-[#FAFAFA] border border-[#E5E5E5] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
+            inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          )}
+          style={{ transitionDelay: '440ms' }}
+        >
+          {submitted ? (
+            <div className="py-10 text-center flex flex-col items-center gap-3">
+              <div className="size-12 rounded-full bg-[#EAFA50] text-[#111111] flex items-center justify-center">
+                <Check className="size-5" />
+              </div>
+              <h3 className="text-xl font-medium text-[#111111]">Message ready to send</h3>
+              <p className="text-[14px] text-[#737373] max-w-[400px]">
+                Your email client should open with your details pre-filled. You can also reach me
+                directly at vishwakarmaashish1320@gmail.com.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSubmitted(false)}
+                className="mt-2 px-5 py-2 rounded-full border border-[#D4D4D4] bg-white text-[13px] font-medium hover:border-[#111111] transition-colors"
+              >
+                Send another message
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="contact-name" className="text-[12px] font-medium text-[#555555]">
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Your name"
+                    className="w-full h-11 px-4 rounded-[12px] bg-white border border-[#E2E2E2] focus:border-[#111111] focus:outline-none text-[14px] text-[#111111] placeholder:text-[#A3A3A3] transition-colors"
+                  />
+                </div>
 
-            <a
-              href="mailto:vishwakarmaashish1320@gmail.com"
-              className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-white text-[#111111] border border-[#D4D4D4] hover:border-[#111111] px-7 py-3.5 text-[14px] font-medium tracking-[-0.01em] hover:scale-[1.02] active:scale-[0.99] transition-all duration-200"
-            >
-              <Mail className="size-4 text-[#737373] group-hover:text-[#111111] transition-colors" />
-              <span>vishwakarmaashish1320@gmail.com</span>
-            </a>
-          </div>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="contact-email" className="text-[12px] font-medium text-[#555555]">
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@company.com"
+                    className="w-full h-11 px-4 rounded-[12px] bg-white border border-[#E2E2E2] focus:border-[#111111] focus:outline-none text-[14px] text-[#111111] placeholder:text-[#A3A3A3] transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <span className="text-[12px] font-medium text-[#555555]">Project type</span>
+                <div className="flex flex-wrap gap-2">
+                  {PROJECT_TYPES.map((type) => {
+                    const active = projectType === type
+                    return (
+                      <button
+                        key={type}
+                        type="button"
+                        onClick={() => setProjectType(type)}
+                        className={cn(
+                          'px-4 py-2 rounded-full text-[12.5px] font-medium border transition-colors',
+                          active
+                            ? 'bg-[#EAFA50] text-[#111111] border-[#111111]/20'
+                            : 'bg-white text-[#555555] border-[#E2E2E2] hover:border-[#111111]'
+                        )}
+                      >
+                        {type}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <label htmlFor="contact-message" className="text-[12px] font-medium text-[#555555]">
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  required
+                  rows={4}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Tell me about your project, timeline, and goals..."
+                  className="w-full p-4 rounded-[14px] bg-white border border-[#E2E2E2] focus:border-[#111111] focus:outline-none text-[14px] text-[#111111] placeholder:text-[#A3A3A3] resize-y transition-colors"
+                />
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                <div className="flex flex-wrap items-center gap-4 text-[12.5px] text-[#737373]">
+                  <a
+                    href="mailto:vishwakarmaashish1320@gmail.com"
+                    className="inline-flex items-center gap-1.5 hover:text-[#111111] transition-colors"
+                  >
+                    <Mail className="size-3.5" />
+                    <span>vishwakarmaashish1320@gmail.com</span>
+                  </a>
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="size-3.5" />
+                    <span>Ahmednagar, Maharashtra</span>
+                  </span>
+                </div>
+
+                <button
+                  type="submit"
+                  className="group inline-flex self-start sm:self-auto items-center justify-center gap-3 rounded-full bg-[#EAFA50] hover:bg-[#E0F438] text-[#111111] px-7 py-3.5 text-[14px] font-medium tracking-[-0.01em] hover:scale-[1.02] active:scale-[0.99] transition-all duration-200"
+                >
+                  <span>Send message</span>
+                  <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </button>
+              </div>
+            </form>
+          )}
         </div>
 
         {/* ── MINIMAL FOOTER BAR ── */}
-        <footer className="max-w-[1320px] mx-auto mt-20 sm:mt-28 pt-8 border-t border-[#EFEFEF] flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#737373]">
-          <div>© 2026 Ashish Vishwakarma</div>
+        <footer className="max-w-[1320px] mx-auto mt-20 sm:mt-24 pt-8 border-t border-[#EFEFEF] flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#737373]">
+          <div className="flex items-center gap-3">
+            <img src="/logo.png" alt="Logo" className="h-5 w-auto object-contain" />
+            <span>© 2026 Ashish Vishwakarma</span>
+          </div>
 
           <div className="flex flex-wrap items-center justify-center gap-6">
             <a href="#work" className="hover:text-[#111111] transition-colors">
@@ -188,14 +310,13 @@ export default function ScrollFooterSection() {
             >
               GitHub
             </a>
-            <button
-              type="button"
-              onClick={scrollToTop}
+            <a
+              href="#"
               className="inline-flex items-center gap-1.5 text-[#111111] font-medium hover:opacity-70 transition-opacity"
             >
               <span>Back to top</span>
               <ArrowUp className="size-3.5" />
-            </button>
+            </a>
           </div>
         </footer>
       </div>

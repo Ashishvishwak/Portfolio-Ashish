@@ -6,6 +6,7 @@ import { cn } from '../lib/utils'
 const PROJECTS = [
   {
     id: 'obys-agency',
+    caseStudyId: 'case-study-1',
     title: 'Obys Agency Clone',
     category: 'Creative Frontend',
     year: '2025',
@@ -17,6 +18,7 @@ const PROJECTS = [
   },
   {
     id: 'gearo-ecommerce',
+    caseStudyId: 'case-study-2',
     title: 'Gearo E-commerce',
     category: 'E-commerce Frontend',
     year: '2025',
@@ -28,6 +30,7 @@ const PROJECTS = [
   },
   {
     id: 'exoape-clone',
+    caseStudyId: 'case-study-1',
     title: 'Exoape Clone',
     category: 'Motion & Scroll UI',
     year: '2025',
@@ -39,6 +42,7 @@ const PROJECTS = [
   },
   {
     id: 'kdk-chaai',
+    caseStudyId: 'case-study-2',
     title: 'KDK Chaai',
     category: 'Freelance Brand & Web',
     year: '2025',
@@ -50,6 +54,7 @@ const PROJECTS = [
   },
   {
     id: 'langoor-designs',
+    caseStudyId: 'case-study-1',
     title: 'Langoor Designs',
     category: 'Freelance Client Site',
     year: '2025',
@@ -61,6 +66,7 @@ const PROJECTS = [
   },
   {
     id: 'managemygyms',
+    caseStudyId: 'case-study-2',
     title: 'ManageMyGyms',
     category: 'SaaS & Business Web',
     year: '2025',
@@ -136,7 +142,7 @@ function ProjectCard({ project, index, onSelect }) {
             </h3>
           </div>
 
-          <div className="absolute left-6 sm:left-8 bottom-6 sm:bottom-8 inline-flex items-center gap-2.5 rounded-full bg-[#EAFA50] text-[#111111] px-5 py-2.5 text-[11.5px] font-medium uppercase tracking-[0.08em] shadow-[0_10px_24px_rgba(234,250,80,0.35)] translate-y-5 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
+          <div className="absolute left-6 sm:left-8 bottom-6 sm:bottom-8 inline-flex items-center gap-2.5 rounded-full bg-[#EAFA50] text-[#111111] px-5 py-2.5 text-[11.5px] font-medium uppercase tracking-[0.08em] translate-y-5 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
             <span>View Project</span>
             <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
           </div>
@@ -146,10 +152,18 @@ function ProjectCard({ project, index, onSelect }) {
   )
 }
 
-export default function WorkSection() {
+export default function WorkSection({ onOpenCaseStudy }) {
   const sectionRef = useRef(null)
   const [scrollLift, setScrollLift] = useState(40)
   const [activeProject, setActiveProject] = useState(null)
+
+  const handleCardSelect = (project) => {
+    if (onOpenCaseStudy && project.caseStudyId) {
+      onOpenCaseStudy(project.caseStudyId)
+      return
+    }
+    setActiveProject(project)
+  }
 
   useEffect(() => {
     const onScroll = () => {
@@ -192,7 +206,7 @@ export default function WorkSection() {
               key={project.id}
               project={project}
               index={index}
-              onSelect={setActiveProject}
+              onSelect={handleCardSelect}
             />
           ))}
         </div>
@@ -209,13 +223,13 @@ export default function WorkSection() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-[840px] rounded-[24px] bg-[#FAFAFA] border border-[#E5E5E5] overflow-hidden shadow-2xl"
+            className="relative w-full max-w-[840px] rounded-[24px] bg-[#FAFAFA] border border-[#E5E5E5] overflow-hidden"
           >
             <button
               type="button"
               onClick={() => setActiveProject(null)}
               aria-label="Close preview"
-              className="absolute top-4 right-4 z-10 size-10 rounded-full bg-white/90 hover:bg-[#EAFA50] text-[#111111] flex items-center justify-center shadow-sm transition-colors"
+              className="absolute top-4 right-4 z-10 size-10 rounded-full bg-white/95 hover:bg-[#EAFA50] border border-[#E5E5E5] text-[#111111] flex items-center justify-center transition-colors"
             >
               <X className="size-4" />
             </button>
