@@ -218,7 +218,7 @@ export default function HeroSection({ onNavigate }) {
                 </span>
               </div>
               <div className="text-[13px] text-[#737373] mt-1.5">
-                UX redesign &amp; interactive frontend breakdown
+                Langoor Designs &amp; Webzsol — live project breakdowns
               </div>
             </button>
           </div>
