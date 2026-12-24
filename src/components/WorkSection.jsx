@@ -107,9 +107,9 @@ function ProjectCard({ project, index }) {
           alt={`${project.title} live website screenshot`}
           loading="lazy"
           className={cn(
-            'w-full h-full object-cover object-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
-            inView ? 'scale-[1.32]' : 'scale-[1.38]',
-            'group-hover:scale-[1.37]'
+            'w-full h-full object-cover object-top transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
+            inView ? 'scale-100' : 'scale-108',
+            'group-hover:scale-[1.05]'
           )}
         />
 
