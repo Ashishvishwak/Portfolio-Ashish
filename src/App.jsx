@@ -126,7 +126,7 @@ export default function App() {
           <>
             <HeroSection onNavigate={navigateTo} />
             <AboutToolsSection />
-            <WorkSection onOpenCaseStudy={navigateTo} />
+            <WorkSection />
             <StoryHorizontalSection />
             <ScrollFooterSection />
           </>

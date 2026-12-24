@@ -256,11 +256,11 @@ export default function CaseStudyPage({ studyId, onNavigate }) {
         {/* ── 3. FULL-WIDTH HERO SHOWCASE IMAGE + 3-COL CONTEXT ── */}
         <div className="mt-10">
           <BrowserMockupFrame domain={study.domain}>
-            <div className="aspect-[16/10] w-full overflow-hidden bg-[#EFEFEF]">
+            <div className="aspect-[16/10] w-full overflow-hidden bg-white">
               <img
                 src={study.heroImage}
                 alt={study.title}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover scale-[1.06]"
                 style={{ objectPosition: study.heroImagePosition || '50% 0%' }}
               />
             </div>
@@ -287,12 +287,12 @@ export default function CaseStudyPage({ studyId, onNavigate }) {
           </p>
 
           <div className="mt-12">
-            <BrowserMockupFrame domain={study.domain} dark>
-              <div className="aspect-[16/9] w-full overflow-hidden bg-[#1E1E1E]">
+            <BrowserMockupFrame domain={study.domain}>
+              <div className="aspect-[16/9] w-full overflow-hidden bg-white">
                 <img
                   src={study.critiqueImage}
                   alt="Audit visual"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover scale-[1.06]"
                   style={{ objectPosition: study.critiqueImagePosition || '50% 0%' }}
                 />
               </div>
@@ -318,11 +318,11 @@ export default function CaseStudyPage({ studyId, onNavigate }) {
           {study.walkthrough.map((item, idx) => (
             <figure key={idx} className="flex flex-col gap-3">
               <BrowserMockupFrame domain={study.domain}>
-                <div className="aspect-[16/9] w-full overflow-hidden bg-[#EFEFEF]">
+                <div className="aspect-[16/9] w-full overflow-hidden bg-white">
                   <img
                     src={item.image}
                     alt={item.caption}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover scale-[1.06]"
                     style={{ objectPosition: item.position || '50% 0%' }}
                   />
                 </div>
