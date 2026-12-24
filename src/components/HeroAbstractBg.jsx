@@ -170,7 +170,81 @@ export default function HeroAbstractBg({ scrollProgress = 0 }) {
       className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       style={{ opacity: Math.max(0, 1 - scrollProgress) }}
     >
+      {/* Interactive kinetic vector-field canvas */}
       <canvas ref={canvasRef} className="w-full h-full block" />
+
+      {/* Animated abstract SVG motion layer (flat, zero shadow/glow) */}
+      <svg
+        viewBox="0 0 1440 900"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="xMidYMid slice"
+        className="absolute inset-0 w-full h-full"
+      >
+        {/* Flowing dashed spline paths */}
+        <path
+          id="hero-spline-a"
+          d="M-120 210 C 210 70, 480 390, 810 240 C 1110 105, 1300 320, 1560 175"
+          stroke="#111111"
+          strokeOpacity="0.11"
+          strokeWidth="1.25"
+          strokeDasharray="10 14"
+          className="animate-svg-flow"
+        />
+        <path
+          id="hero-spline-b"
+          d="M-100 390 C 260 520, 560 190, 910 340 C 1180 455, 1360 250, 1560 360"
+          stroke="#111111"
+          strokeOpacity="0.08"
+          strokeWidth="1.25"
+          strokeDasharray="6 16"
+          className="animate-svg-flow-reverse"
+        />
+
+        {/* Rotating geometric orbital rings */}
+        <g className="animate-svg-spin">
+          <circle
+            cx="210"
+            cy="210"
+            r="96"
+            stroke="#111111"
+            strokeOpacity="0.1"
+            strokeWidth="1"
+            strokeDasharray="4 10"
+          />
+          <circle cx="306" cy="210" r="4" fill="#EAFA50" stroke="#111111" strokeOpacity="0.25" />
+        </g>
+
+        <g className="animate-svg-spin" style={{ animationDirection: 'reverse' }}>
+          <circle
+            cx="1230"
+            cy="250"
+            r="118"
+            stroke="#111111"
+            strokeOpacity="0.09"
+            strokeWidth="1"
+            strokeDasharray="8 12"
+          />
+          <rect
+            x="1225"
+            y="127"
+            width="10"
+            height="10"
+            fill="#EAFA50"
+            stroke="#111111"
+            strokeOpacity="0.2"
+          />
+        </g>
+
+        {/* Traveling #EAFA50 node along spline A */}
+        <circle r="4.5" fill="#EAFA50" stroke="#111111" strokeOpacity="0.25">
+          <animateMotion
+            dur="14s"
+            repeatCount="indefinite"
+            path="M-120 210 C 210 70, 480 390, 810 240 C 1110 105, 1300 320, 1560 175"
+          />
+        </circle>
+      </svg>
     </div>
   )
 }

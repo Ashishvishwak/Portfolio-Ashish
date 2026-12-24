@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, ArrowUp, Check, Mail, MapPin } from 'lucide-react'
+import { ArrowRight, ArrowUp, Check, Loader2, Mail, MapPin } from 'lucide-react'
 import { cn } from '../lib/utils'
+import BrandLogo from './BrandLogo'
 
 const PROJECT_TYPES = [
   'WordPress / PHP',
@@ -19,6 +20,8 @@ export default function ScrollFooterSection() {
   const [email, setEmail] = useState('')
   const [projectType, setProjectType] = useState(PROJECT_TYPES[0])
   const [message, setMessage] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState('')
   const [submitted, setSubmitted] = useState(false)
 
   useEffect(() => {
@@ -56,14 +59,45 @@ export default function ScrollFooterSection() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    if (!name.trim() || !email.trim() || !message.trim()) return
+    if (!name.trim() || !email.trim() || !message.trim() || submitting) return
 
-    setSubmitted(true)
-    const subject = encodeURIComponent(`[${projectType}] Project inquiry from ${name}`)
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nProject type: ${projectType}\n\n${message}`)
-    window.location.href = `mailto:vishwakarmaashish1320@gmail.com?subject=${subject}&body=${body}`
+    setSubmitting(true)
+    setError('')
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: 'd291a95f-a3a6-45c2-837b-359a1eef1cec',
+          subject: `[${projectType}] Portfolio Inquiry from ${name}`,
+          from_name: 'Ashish Vishwakarma Portfolio',
+          name: name.trim(),
+          email: email.trim(),
+          project_type: projectType,
+          message: message.trim(),
+        }),
+      })
+
+      const data = await response.json()
+      if (data.success) {
+        setSubmitted(true)
+        setName('')
+        setEmail('')
+        setMessage('')
+      } else {
+        setError(data.message || 'Something went wrong. Please try again.')
+      }
+    } catch {
+      setError('Network error. Please try again or email vishwakarmaashish1320@gmail.com.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   const curveControlY = 12 + archProgress * 44
@@ -172,10 +206,10 @@ export default function ScrollFooterSection() {
               <div className="size-12 rounded-full bg-[#EAFA50] text-[#111111] flex items-center justify-center">
                 <Check className="size-5" />
               </div>
-              <h3 className="text-xl font-medium text-[#111111]">Message ready to send</h3>
+              <h3 className="text-xl font-medium text-[#111111]">Message sent!</h3>
               <p className="text-[14px] text-[#737373] max-w-[400px]">
-                Your email client should open with your details pre-filled. You can also reach me
-                directly at vishwakarmaashish1320@gmail.com.
+                Thanks for reaching out. Your inquiry has been delivered and I&apos;ll reply within
+                24 hours.
               </p>
               <button
                 type="button"
@@ -187,6 +221,18 @@ export default function ScrollFooterSection() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+              <div className="flex items-center justify-between pb-4 border-b border-[#EAEAEA]">
+                <div className="flex items-center gap-3">
+                  <div className="group/logo size-10 rounded-[12px] bg-[#EAFA50] text-[#111111] flex items-center justify-center transition-transform duration-300 hover:scale-105">
+                    <BrandLogo animated className="size-6" />
+                  </div>
+                  <div>
+                    <div className="text-[14px] font-medium text-[#111111]">Let&apos;s build something</div>
+                    <div className="text-[12px] text-[#737373]">Reply within 24 hours</div>
+                  </div>
+                </div>
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="flex flex-col gap-2">
                   <label htmlFor="contact-name" className="text-[12px] font-medium text-[#555555]">
@@ -258,6 +304,12 @@ export default function ScrollFooterSection() {
                 />
               </div>
 
+              {error && (
+                <p role="alert" className="text-[13px] text-red-600">
+                  {error}
+                </p>
+              )}
+
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
                 <div className="flex flex-wrap items-center gap-4 text-[12.5px] text-[#737373]">
                   <a
@@ -275,10 +327,20 @@ export default function ScrollFooterSection() {
 
                 <button
                   type="submit"
-                  className="group inline-flex self-start sm:self-auto items-center justify-center gap-3 rounded-full bg-[#EAFA50] hover:bg-[#E0F438] text-[#111111] px-7 py-3.5 text-[14px] font-medium tracking-[-0.01em] hover:scale-[1.02] active:scale-[0.99] transition-all duration-200"
+                  disabled={submitting}
+                  className="group inline-flex self-start sm:self-auto items-center justify-center gap-3 rounded-full bg-[#EAFA50] hover:bg-[#E0F438] disabled:opacity-60 disabled:cursor-not-allowed text-[#111111] px-7 py-3.5 text-[14px] font-medium tracking-[-0.01em] hover:scale-[1.02] active:scale-[0.99] transition-all duration-200"
                 >
-                  <span>Send message</span>
-                  <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  {submitting ? (
+                    <>
+                      <Loader2 className="size-4 animate-spin" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Send message</span>
+                      <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+                    </>
+                  )}
                 </button>
               </div>
             </form>
@@ -287,8 +349,8 @@ export default function ScrollFooterSection() {
 
         {/* ── MINIMAL FOOTER BAR ── */}
         <footer className="max-w-[1320px] mx-auto mt-20 sm:mt-24 pt-8 border-t border-[#EFEFEF] flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#737373]">
-          <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="Logo" className="h-5 w-auto object-contain" />
+          <div className="flex items-center gap-2.5">
+            <BrandLogo className="size-6 text-[#111111]" />
             <span>© 2026 Ashish Vishwakarma</span>
           </div>
 

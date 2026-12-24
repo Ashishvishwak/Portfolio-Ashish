@@ -119,7 +119,7 @@ export default function App() {
       <main
         className={cn(
           'transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)]',
-          transitioning ? 'opacity-0 translate-y-3' : 'opacity-100 translate-y-0'
+          transitioning ? 'opacity-0 translate-y-3' : 'opacity-100'
         )}
       >
         {route === 'home' ? (

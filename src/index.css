@@ -150,12 +150,47 @@
   animation-play-state: paused;
 }
 
+@keyframes svg-dash-flow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -420;
+  }
+}
+
+@keyframes svg-spin-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-svg-flow {
+  animation: svg-dash-flow 18s linear infinite;
+}
+
+.animate-svg-flow-reverse {
+  animation: svg-dash-flow 24s linear infinite reverse;
+}
+
+.animate-svg-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: svg-spin-slow 48s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-line,
   .animate-hero-fade,
   .animate-badge-float,
   .animate-scroll-drop,
-  .animate-marquee {
+  .animate-marquee,
+  .animate-svg-flow,
+  .animate-svg-flow-reverse,
+  .animate-svg-spin {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

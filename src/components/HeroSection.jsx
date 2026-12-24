@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowRight } from 'lucide-react'
+import { ArrowRight, ArrowDown } from 'lucide-react'
 import { cn } from '../lib/utils'
+import BrandLogo from './BrandLogo'
 import HeroAbstractBg from './HeroAbstractBg'
 import ThreeVoxelGlobe from './ThreeVoxelGlobe'
 
@@ -73,6 +74,15 @@ export default function HeroSection({ onNavigate }) {
   const [scrollProgress, setScrollProgress] = useState(0)
 
   useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
+
+  useEffect(() => {
     const onScroll = () => {
       const vh = window.innerHeight || 800
       const y = window.scrollY
@@ -107,90 +117,54 @@ export default function HeroSection({ onNavigate }) {
 
       <HeroAbstractBg scrollProgress={scrollProgress} />
 
-      {/* ── TOP HEADER ── */}
-      <header className="relative z-30 w-full max-w-[1440px] mx-auto px-6 sm:px-10 pt-6 pb-4 flex items-center justify-between gap-6">
+      {/* ── TOP HEADER (MINIMAL LOGO + HAMBURGER ONLY) ── */}
+      <header className="relative z-[70] w-full max-w-[1440px] mx-auto px-6 sm:px-10 pt-6 pb-4 flex items-center justify-between">
         {/* Brand Logo */}
         <a
           href="#"
           aria-label="Ashish Vishwakarma Home"
-          className="group inline-flex items-center focus:outline-none shrink-0"
+          className="group/logo inline-flex items-center focus:outline-none shrink-0"
         >
-          <img
-            src="/logo.png"
-            alt="Ashish Vishwakarma Logo"
-            className="h-9 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          <BrandLogo
+            animated
+            className="h-9 sm:h-10 w-auto text-[#111111] transition-transform duration-300 group-hover/logo:scale-105"
           />
         </a>
 
-        {/* Desktop Section-Wise & Case Study Menu */}
-        <nav
-          aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-6 text-[13px] font-medium text-[#555555]"
-        >
-          <a href="#about" className="hover:text-[#111111] transition-colors">
-            About &amp; Tools
-          </a>
-          <a href="#work" className="hover:text-[#111111] transition-colors">
-            Selected Work
-          </a>
-          <a href="#story" className="hover:text-[#111111] transition-colors">
-            Experience
-          </a>
-          {onNavigate && (
-            <>
-              <button
-                type="button"
-                onClick={() => onNavigate('case-study-1')}
-                className="px-3 py-1 rounded-full border border-[#E5E5E5] bg-white hover:border-[#111111] hover:text-[#111111] transition-colors"
-              >
-                Case Study 01
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('case-study-2')}
-                className="px-3 py-1 rounded-full border border-[#E5E5E5] bg-white hover:border-[#111111] hover:text-[#111111] transition-colors"
-              >
-                Case Study 02
-              </button>
-            </>
-          )}
-          <a href="#contact" className="hover:text-[#111111] transition-colors">
-            Contact
-          </a>
-        </nav>
-
-        {/* Minimal 2-Line Hamburger Button */}
+        {/* Minimal 2-Line Hamburger Button with subtle microinteraction */}
         <button
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={menuOpen}
-          className="relative z-40 w-10 h-10 flex flex-col items-center justify-center gap-[7px] rounded-full hover:bg-black/5 transition-colors"
+          className="group relative z-40 size-11 flex flex-col items-center justify-center gap-[7px] rounded-full border border-transparent hover:border-[#111111]/15 hover:bg-[#111111]/[0.04] active:scale-95 transition-all duration-300"
         >
           <span
             className={cn(
-              'block w-6 h-[1.5px] bg-[#111111] transition-transform duration-300 origin-center',
-              menuOpen && 'translate-y-[4.25px] rotate-45'
+              'block w-6 h-[1.5px] bg-[#111111] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] origin-center',
+              menuOpen ? 'translate-y-[4.25px] rotate-45' : 'group-hover:w-7'
             )}
           />
           <span
             className={cn(
-              'block w-6 h-[1.5px] bg-[#111111] transition-transform duration-300 origin-center',
-              menuOpen && '-translate-y-[4.25px] -rotate-45'
+              'block w-6 h-[1.5px] bg-[#111111] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] origin-center',
+              menuOpen ? '-translate-y-[4.25px] -rotate-45' : 'group-hover:w-4 group-hover:translate-x-1'
             )}
           />
         </button>
       </header>
 
-      {/* ── NAVIGATION OVERLAY MENU (SECTIONS + CASE STUDIES) ── */}
+      {/* ── HAMBURGER NAVIGATION OVERLAY (SMOOTH STAGGER + MICROINTERACTIONS) ── */}
       <div
         className={cn(
-          'fixed inset-0 z-20 bg-[#FAFAFA]/98 backdrop-blur-md flex items-center justify-center px-6 transition-all duration-300',
-          menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+          'fixed inset-0 z-[60] h-screen w-screen bg-[#FAFAFA]/[0.98] backdrop-blur-md flex items-center justify-center px-6 pt-16 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
+          menuOpen
+            ? 'opacity-100 pointer-events-auto'
+            : 'opacity-0 pointer-events-none'
         )}
       >
-        <nav className="max-w-[720px] w-full grid grid-cols-1 sm:grid-cols-2 gap-10 sm:gap-12 text-left">
-          <div className="flex flex-col gap-3.5">
+        <nav className="max-w-[680px] w-full grid grid-cols-1 sm:grid-cols-2 gap-10 sm:gap-12 text-left">
+          <div className="flex flex-col gap-3">
             <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#737373] mb-1">
               Sections
             </div>
@@ -199,42 +173,54 @@ export default function HeroSection({ onNavigate }) {
               { label: '02 · About & Tools', href: '#about' },
               { label: '03 · Selected Work', href: '#work' },
               { label: '04 · Experience & Story', href: '#story' },
-              { label: '05 · Contact Form', href: '#contact' },
-            ].map((item) => (
+              { label: '05 · Contact', href: '#contact' },
+            ].map((item, idx) => (
               <a
                 key={item.label}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="text-2xl sm:text-3xl font-medium tracking-tight text-[#111111] hover:text-[#737373] transition-colors"
+                style={{ transitionDelay: menuOpen ? `${idx * 55}ms` : '0ms' }}
+                className={cn(
+                  'group inline-flex items-center gap-3 text-2xl sm:text-[26px] font-medium tracking-tight text-[#111111] transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                  menuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+                )}
               >
-                {item.label}
+                <span className="size-2 rounded-full bg-[#EAFA50] border border-[#111111]/20 scale-0 group-hover:scale-100 transition-transform duration-200" />
+                <span className="transition-transform duration-200 group-hover:translate-x-1">
+                  {item.label}
+                </span>
               </a>
             ))}
           </div>
 
-          <div className="flex flex-col gap-3.5">
+          <div className="flex flex-col gap-3 justify-start">
             <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#737373] mb-1">
-              Case Studies
+              Featured
             </div>
-            {[
-              { label: 'Case Study 01', sub: 'Obys Studio Redesign', route: 'case-study-1' },
-              { label: 'Case Study 02', sub: 'Gearo Storefront UX', route: 'case-study-2' },
-            ].map((item) => (
-              <button
-                key={item.route}
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false)
-                  if (onNavigate) onNavigate(item.route)
-                }}
-                className="group text-left p-4 rounded-[16px] bg-white border border-[#E5E5E5] hover:border-[#111111] transition-colors"
-              >
-                <div className="text-xl font-medium tracking-tight text-[#111111] group-hover:underline">
-                  {item.label}
-                </div>
-                <div className="text-[13px] text-[#737373] mt-0.5">{item.sub}</div>
-              </button>
-            ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false)
+                if (onNavigate) onNavigate('case-study-1')
+              }}
+              style={{ transitionDelay: menuOpen ? '220ms' : '0ms' }}
+              className={cn(
+                'group text-left p-5 rounded-[18px] bg-white border border-[#E5E5E5] hover:border-[#111111] transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                menuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+              )}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xl font-medium tracking-tight text-[#111111]">
+                  Case Study
+                </span>
+                <span className="size-8 rounded-full bg-[#EAFA50] text-[#111111] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
+                  <ArrowRight className="size-4" />
+                </span>
+              </div>
+              <div className="text-[13px] text-[#737373] mt-1.5">
+                UX redesign &amp; interactive frontend breakdown
+              </div>
+            </button>
           </div>
         </nav>
       </div>
