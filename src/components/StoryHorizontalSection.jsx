@@ -67,7 +67,7 @@ export default function StoryHorizontalSection() {
             {/* Card 1: Portrait Photo */}
             <article className="relative w-[300px] sm:w-[350px] lg:w-[375px] h-[420px] sm:h-[470px] shrink-0 overflow-hidden bg-[#E5E5E5] group">
               <img
-                src="/avatar.jpg"
+                src="/projects/ashish.jpg"
                 alt="Ashish Vishwakarma"
                 className="w-full h-full object-cover grayscale contrast-110 transition-transform duration-700 group-hover:scale-[1.03]"
               />

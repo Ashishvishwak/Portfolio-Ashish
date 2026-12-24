@@ -107,24 +107,27 @@ function ProjectCard({ project, index }) {
           alt={`${project.title} live website screenshot`}
           loading="lazy"
           className={cn(
-            'w-full h-full object-cover object-top transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
-            inView ? 'scale-[1.08]' : 'scale-[1.15]',
-            'group-hover:scale-[1.13]'
+            'w-full h-full object-cover object-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
+            inView ? 'scale-[1.32]' : 'scale-[1.38]',
+            'group-hover:scale-[1.37]'
           )}
         />
 
-        {/* Bottom-left text pill (zero black overlay): shifts upward on hover to reveal VIEW PROJECT */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 sm:p-6 flex flex-col items-start">
-          <div className="rounded-[12px] bg-white/95 border border-[#E5E5E5] px-4 py-2.5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-14">
-            <div className="text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#737373] mb-0.5">
+        {/* Subtle bottom gradient so white card typography stays legible */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
+
+        {/* Clean floating card text (no box container) shifting up on hover to reveal VIEW PROJECT */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6 sm:p-8 flex flex-col items-start">
+          <div className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-14">
+            <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/80 mb-1.5">
               {project.category}
             </div>
-            <h3 className="text-[18px] sm:text-[21px] font-medium tracking-[-0.02em] leading-tight text-[#111111]">
+            <h3 className="text-[24px] sm:text-[30px] font-medium tracking-[-0.025em] leading-tight text-white">
               {project.title}
             </h3>
           </div>
 
-          <div className="absolute left-5 sm:left-6 bottom-5 sm:bottom-6 inline-flex items-center gap-2.5 rounded-full bg-[#EAFA50] text-[#111111] px-5 py-2.5 text-[11.5px] font-medium uppercase tracking-[0.08em] translate-y-5 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
+          <div className="absolute left-6 sm:left-8 bottom-6 sm:bottom-8 inline-flex items-center gap-2.5 rounded-full bg-[#EAFA50] text-[#111111] px-5 py-2.5 text-[11.5px] font-medium uppercase tracking-[0.08em] translate-y-5 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
             <span>View Project</span>
             <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
           </div>

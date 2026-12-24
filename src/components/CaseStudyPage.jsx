@@ -260,8 +260,8 @@ export default function CaseStudyPage({ studyId, onNavigate }) {
               <img
                 src={study.heroImage}
                 alt={study.title}
-                className="w-full h-full object-cover scale-[1.06]"
-                style={{ objectPosition: study.heroImagePosition || '50% 0%' }}
+                className="w-full h-full object-cover scale-[1.22]"
+                style={{ objectPosition: study.heroImagePosition || '50% 50%' }}
               />
             </div>
           </BrowserMockupFrame>
@@ -292,8 +292,8 @@ export default function CaseStudyPage({ studyId, onNavigate }) {
                 <img
                   src={study.critiqueImage}
                   alt="Audit visual"
-                  className="w-full h-full object-cover scale-[1.06]"
-                  style={{ objectPosition: study.critiqueImagePosition || '50% 0%' }}
+                  className="w-full h-full object-cover scale-[1.22]"
+                  style={{ objectPosition: study.critiqueImagePosition || '50% 50%' }}
                 />
               </div>
             </BrowserMockupFrame>
@@ -322,8 +322,8 @@ export default function CaseStudyPage({ studyId, onNavigate }) {
                   <img
                     src={item.image}
                     alt={item.caption}
-                    className="w-full h-full object-cover scale-[1.06]"
-                    style={{ objectPosition: item.position || '50% 0%' }}
+                    className="w-full h-full object-cover scale-[1.22]"
+                    style={{ objectPosition: item.position || '50% 50%' }}
                   />
                 </div>
               </BrowserMockupFrame>
